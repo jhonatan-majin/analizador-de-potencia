@@ -1,36 +1,77 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+![Preview del Proyecto](./public/screenshot.png)
 
-## Getting Started
+# ⚡ Power Analyzer Pro
 
-First, run the development server:
+Un analizador de potencia eléctrica de precisión desarrollado con **Next.js 15**, **Chart.js** y **Tailwind CSS**. Esta herramienta permite simular sistemas monofásicos y trifásicos, visualizar ondas en tiempo real y calcular la corrección del factor de potencia para optimizar el consumo industrial.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## 🚀 Características Principales
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- **Osciloscopio Digital:** Visualización de ondas senoidales de voltaje y corriente con desfase dinámico.
+- **Triángulo de Potencias Interactivo:** Gráfico en tiempo real de $P$ (Activa), $Q$ (Reactiva) y $S$ (Aparente).
+- **Alerta de Multa Industrial:** Notificación visual crítica cuando el Factor de Potencia (FP) es inferior a **0.85**.
+- **Calculadora de Compensación:** Generación automática del valor de capacitancia en microfaradios ($\mu F$) para llevar el FP a la unidad.
+- **Análisis Fasorial:** Representación de vectores de fase para sistemas de 1 y 3 fases.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 📈 Guía de Referencia Técnica
 
-## Learn More
+| Parámetro                 | Unidad | Descripción                                                                              |
+| :------------------------ | :----- | :--------------------------------------------------------------------------------------- |
+| **Factor de Potencia**    | adim.  | Relación entre potencia activa y aparente ($\cos \phi$). Objetivo ideal: > 0.85.         |
+| **Potencia Activa (P)**   | W      | La energía real que se transforma en trabajo (calor, movimiento).                        |
+| **Potencia Reactiva (Q)** | VAR    | Energía que no realiza trabajo útil pero es necesaria para crear campos magnéticos.      |
+| **Capacitancia (µF)**     | µF     | Capacidad necesaria para contrarrestar el efecto inductivo de motores y transformadores. |
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## ❓ Preguntas Frecuentes (FAQ) sobre el Factor de Potencia
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### 1. ¿Por qué se cobra una multa por bajo Factor de Potencia?
 
-## Deploy on Vercel
+Las empresas eléctricas penalizan un FP bajo (usualmente $< 0.85$ o $0.90$ según la región) porque las cargas inductivas exigen una corriente mayor para realizar el mismo trabajo útil. Esto satura las líneas de transmisión y transformadores de la red pública innecesariamente.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### 2. ¿Cómo soluciona este software el problema?
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+La herramienta calcula la **Potencia Reactiva ($Q$)** excedente y utiliza la fórmula:
+$$C = \frac{Q}{2\pi \cdot f \cdot V_{rms}^2} \cdot 10^6$$
+Esto indica el tamaño del banco de capacitores que debe instalarse para neutralizar la reactiva y eliminar la multa.
+
+---
+
+## 🛠️ Stack Tecnológico
+
+- **Framework:** [Next.js 15](https://nextjs.org/) (App Router)
+- **Lenguaje:** [TypeScript](https://www.typescriptlang.org/) (Tipado estricto para modelos físicos)
+- **Gráficos:** [Chart.js](https://www.chartjs.org/) con `react-chartjs-2`
+- **Estilos:** [Tailwind CSS](https://tailwindcss.com/) (Dark Mode & UI Industrial)
+- **Despliegue:** [Vercel](https://vercel.com/)
+
+---
+
+## ⚙️ Instalación y Uso Local
+
+1.  **Clonar el repositorio:**
+    ```bash
+    git clone [https://github.com/tu-usuario/power-analyzer-pro.git](https://github.com/jhonatan-majin/analizador-de-potencia.git)
+    ```
+2.  **Instalar dependencias:**
+    ```bash
+    npm install
+    ```
+3.  **Ejecutar entorno de desarrollo:**
+    ```bash
+    npm run dev
+    ```
+4.  **Construir para producción:**
+    ```bash
+    npm run build
+    ```
+
+## 📄 Licencia
+
+Este proyecto está bajo la Licencia MIT. Consulta el archivo `LICENSE` para más detalles.
+
+---
+
+© 2026 - Ingeniería y Desarrollo de Software
